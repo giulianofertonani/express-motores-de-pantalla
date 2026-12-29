@@ -1,6 +1,5 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
-const { random } = require("nanoid");
 const {Schema} = mongoose;
 
 const userSchema = new Schema({
