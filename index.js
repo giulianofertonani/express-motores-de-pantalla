@@ -7,6 +7,7 @@ const mongoSanitize= require("express-mongo-sanitize");
 const cors = require("cors")  ;   
 const {create} =require("express-handlebars");
 const csrf = require("csurf");
+const path = require("path");
 const User = require("./models/User");
 
 require("dotenv").config();
@@ -54,7 +55,7 @@ passport.deserializeUser(async(user,done)=>{
 
 const hbs = create({
     extname:".hbs",
-    partialsDir: ["./views/components"]
+    partialsDir: [path.join(__dirname, "views", "components")]
 });
 
 
@@ -74,7 +75,7 @@ const hbs = create({
 
 app.engine(".hbs", hbs.engine);
 app.set("view engine", ".hbs");
-app.set("views", "./views");
+app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(__dirname +"/public"));
 app.use(express.urlencoded({extended: true}));
