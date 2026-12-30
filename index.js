@@ -79,9 +79,23 @@ app.set("views", "./views");
 app.use(express.static(__dirname +"/public"));
 app.use(express.urlencoded({extended: true}));
 
-app.use(csrf());
+app.use((req, res, next)=>{
+    ["body", "params", "headers"].forEach((key)=>{
+        if (req[key]) mongoSanitize.sanitize(req[key]);
+    });
 
-app.use(mongoSanitize());
+    const query = mongoSanitize.sanitize(req.query);
+    Object.defineProperty(req, "query", {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: query,
+    });
+
+    next();
+});
+
+app.use(csrf());
 
 app.use((req, res, next)=>{
     res.locals.csrfToken = req.csrfToken();
